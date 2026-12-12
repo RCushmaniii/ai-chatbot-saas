@@ -10,6 +10,14 @@ config({
 	path: ".env.local",
 });
 
+/*
+ * Switch the app to mock AI models (lib/constants.ts → isTestEnvironment).
+ * Set here rather than with `export PLAYWRIGHT=True &&` in package.json:
+ * pnpm runs scripts through cmd.exe on Windows, where `export` does not exist.
+ * The web server and test workers both inherit this process's environment.
+ */
+process.env.PLAYWRIGHT ??= "True";
+
 /* Use process.env.PORT by default and fallback to port 3000 */
 const PORT = process.env.PORT || 3000;
 

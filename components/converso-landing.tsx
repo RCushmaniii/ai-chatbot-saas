@@ -750,7 +750,7 @@ export function ConversoLandingPage() {
 							</Link>
 						</Show>
 						<a
-							href="mailto:hola@soyconverso.com"
+							href="mailto:info@cushlabs.ai"
 							className="px-10 py-5 border-2 border-white/30 rounded-xl font-bold text-lg text-white hover:bg-white/10 transition-all"
 						>
 							{t.cta.secondary}
