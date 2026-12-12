@@ -21,7 +21,7 @@
 ### Logo Usage
 - Logo: "C" icon + word "Converso" (no "Soy" in logo)
 - Browser tab: "Converso | AI Chatbot para Empresas"
-- Email: hola@soyconverso.com
+- Email: info@cushlabs.ai (hola@soyconverso.com has no mail forwarder; it bounces "554 Relay access denied")
 - Social handles: @soyconverso
 
 ---

@@ -87,10 +87,14 @@ pnpm db:push              # Push schema changes to database
 pnpm db:generate          # Generate new migration from schema changes
 pnpm db:studio            # Open Drizzle Studio (DB browser)
 pnpm seed:plans           # Seed Stripe pricing plans
-pnpm test                 # Run Playwright E2E tests
+pnpm test:unit            # Embed unit tests (tenant, install snippet, sanitize…) — REQUIRED, CI fails on these
+pnpm test:mocked          # Embed widget E2E with mocked APIs — REQUIRED, CI fails on these
+pnpm test                 # Every Playwright project, incl. auth-dependent e2e/routes — needs real Clerk keys
 pnpm lint                 # Lint with ultracite/biome
 pnpm format               # Auto-format with ultracite/biome
 ```
+
+**Definition of "tested":** before calling any change done, run `pnpm test:unit` and `pnpm test:mocked` and confirm both pass. These are the only checks that can fail a PR in `.github/workflows/playwright.yml`. The full `pnpm test` suite runs in CI with `continue-on-error` (it depends on real DB seeding, real OpenAI calls and real Clerk users, and is environmentally fragile), so a green PR does not mean it passed — run it when touching auth, routing, or the admin UI.
 
 ## Key Patterns and Conventions
 
