@@ -57,7 +57,7 @@ hero_images:
 demo_video_url: "/video/converso-brief.mp4"
 demo_video_poster: "/video/converso-brief-poster.jpg"
 
-live_url: ""
+live_url: "https://www.soyconverso.com/"
 demo_url: ""
 case_study_url: ""
 
@@ -71,7 +71,7 @@ problem_solved: |
 solution: |
   A deterministic RAG pipeline retrieves verified content from each tenant's own
   knowledge base and injects it into the prompt, so answers are grounded in facts and
-  cite their sources instead of hallucinating. Native bilingual generation detects the
+  cite their sources so every answer can be checked. Native bilingual generation detects the
   customer's language on the first message and responds naturally in English or Spanish —
   not auto-translation. A self-service admin dashboard lets non-technical owners ingest
   content, design conversation playbooks visually, manage leads, and handle billing,
@@ -86,8 +86,8 @@ key_outcomes:
   - "One-tag embeddable widget for any website"
 
 metrics:
-  - "24/7 bilingual lead capture — recovers the 30-50% of inquiries that arrive after hours"
-  - "Knowledge-grounded answers with source citations — eliminates chatbot hallucination on pricing and services"
+  - "24/7 bilingual lead capture — answers the inquiries that arrive after hours and on weekends"
+  - "Knowledge-grounded answers with source citations — guardrails that tie pricing and service answers to the business's own content"
   - "Zero-developer setup — owners configure knowledge, playbooks, and billing entirely self-service"
   - "Sub-second time-to-first-token via streaming chat from GPT-4o"
 
@@ -134,7 +134,7 @@ The admin dashboard gives business owners full control over their chatbot withou
 
 ## The Challenge
 
-- **Lead leakage outside business hours:** Small service businesses miss 30-50% of inquiries that come in after hours or on weekends. No staff means no response means lost revenue.
+- **Lead leakage outside business hours:** Small service businesses miss inquiries that come in after hours or on weekends. No staff means no response means lost revenue.
 - **Bilingual staffing costs:** Hiring bilingual receptionists is expensive and hard to scale. Auto-translation produces awkward, unnatural responses that erode trust.
 - **Chatbot hallucination:** Generic AI chatbots make up answers when they don't know something. For a business, wrong information about pricing, services, or availability is worse than no answer at all.
 - **Technical barrier to entry:** Most chatbot platforms require developer involvement for setup, knowledge base configuration, and conversation flow design. Small business owners don't have dev teams.
@@ -167,7 +167,7 @@ A single script tag drops the chatbot into any website. Widget appearance, greet
 **For the End User / Business Owner:**
 
 - 24/7 bilingual customer engagement without hiring staff
-- Knowledge-grounded answers that don't hallucinate or give wrong information
+- Knowledge-grounded answers drawn from the business's own content, with source citations
 - Lead capture and qualification running automatically while the business is closed
 - Full chatbot configuration through a web dashboard — no developer dependency
 
