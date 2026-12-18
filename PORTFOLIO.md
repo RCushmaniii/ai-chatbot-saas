@@ -57,7 +57,7 @@ hero_images:
 demo_video_url: "/video/converso-brief.mp4"
 demo_video_poster: "/video/converso-brief-poster.jpg"
 
-live_url: ""
+live_url: "https://www.soyconverso.com/"
 demo_url: ""
 case_study_url: ""
 
