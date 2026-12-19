@@ -58,6 +58,7 @@ overrides:
   "mermaid@>=11 <12": ">=11.16.1 <12"
   "dompurify@>=3 <4": ">=3.5.0 <4"
   "cross-spawn@>=7 <8": ">=7.1.1 <8"
+  "zod@>=4 <5": ">=4.6.6 <5"
   "@xmldom/xmldom@>=0.8 <0.9": ">=0.8.15 <0.9"
   "baseline-browser-mapping@>=2 <3": ">=2.11.0 <3"
   "browserslist@>=4 <5": ">=4.28.7 <5"

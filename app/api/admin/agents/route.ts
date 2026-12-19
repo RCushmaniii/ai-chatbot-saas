@@ -9,17 +9,18 @@ import {
 	updateAgent,
 } from "@/lib/db/queries-live-chat";
 import { ChatSDKError } from "@/lib/errors";
+import { stringList } from "@/lib/validation";
 
 const createAgentSchema = z.object({
-	userId: z.string().uuid(),
+	userId: z.guid(),
 	maxConcurrentChats: z.number().min(1).max(20).optional(),
-	departments: z.array(z.string()).optional(),
+	departments: stringList().optional(),
 });
 
 const updateAgentSchema = z.object({
-	id: z.string().uuid(),
+	id: z.guid(),
 	maxConcurrentChats: z.number().min(1).max(20).optional(),
-	departments: z.array(z.string()).optional(),
+	departments: stringList().optional(),
 });
 
 export async function GET(request: Request) {
@@ -88,7 +89,7 @@ export async function POST(request: Request) {
 		}
 		if (error instanceof z.ZodError) {
 			return NextResponse.json(
-				{ error: "Invalid request body", details: error.errors },
+				{ error: "Invalid request body", details: error.issues },
 				{ status: 400 },
 			);
 		}
@@ -116,7 +117,7 @@ export async function PUT(request: Request) {
 		}
 		if (error instanceof z.ZodError) {
 			return NextResponse.json(
-				{ error: "Invalid request body", details: error.errors },
+				{ error: "Invalid request body", details: error.issues },
 				{ status: 400 },
 			);
 		}

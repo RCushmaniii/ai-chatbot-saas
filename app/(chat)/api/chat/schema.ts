@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { MAX_MESSAGE_PARTS } from "@/lib/validation";
 
 const textPartSchema = z.object({
 	type: z.enum(["text"]),
@@ -15,11 +16,11 @@ const filePartSchema = z.object({
 const partSchema = z.union([textPartSchema, filePartSchema]);
 
 export const postRequestBodySchema = z.object({
-	id: z.string().uuid(),
+	id: z.guid(),
 	message: z.object({
-		id: z.string().uuid(),
+		id: z.guid(),
 		role: z.enum(["user"]),
-		parts: z.array(partSchema),
+		parts: z.array(partSchema).max(MAX_MESSAGE_PARTS),
 	}),
 	selectedChatModel: z.enum([
 		"chat-model-mini",

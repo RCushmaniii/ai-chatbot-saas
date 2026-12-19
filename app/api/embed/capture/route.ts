@@ -12,15 +12,16 @@ import {
 } from "@/lib/db/queries-live-chat";
 import { resolveEmbedTenant } from "@/lib/embed/tenant";
 import { rateLimit } from "@/lib/rate-limit";
+import { stringList, stringMap } from "@/lib/validation";
 
 const captureSchema = z.object({
-	businessId: z.string().uuid(),
-	conversationId: z.string().uuid().optional(),
+	businessId: z.guid(),
+	conversationId: z.guid().optional(),
 	email: z.string().email().optional(),
 	phone: z.string().optional(),
 	name: z.string().optional(),
-	tags: z.array(z.string()).optional(),
-	customFields: z.record(z.string()).optional(),
+	tags: stringList().optional(),
+	customFields: stringMap().optional(),
 });
 
 export async function POST(request: Request) {
@@ -143,7 +144,7 @@ export async function POST(request: Request) {
 		console.error("Error in POST /api/embed/capture:", error);
 		if (error instanceof z.ZodError) {
 			return NextResponse.json(
-				{ error: "Invalid request body", details: error.errors },
+				{ error: "Invalid request body", details: error.issues },
 				{ status: 400 },
 			);
 		}

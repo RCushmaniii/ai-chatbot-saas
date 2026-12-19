@@ -12,7 +12,7 @@ import {
 import { ChatSDKError } from "@/lib/errors";
 
 const assignSchema = z.object({
-	agentId: z.string().uuid().optional(),
+	agentId: z.guid().optional(),
 });
 
 export async function POST(
@@ -84,7 +84,7 @@ export async function POST(
 		}
 		if (error instanceof z.ZodError) {
 			return NextResponse.json(
-				{ error: "Invalid request body", details: error.errors },
+				{ error: "Invalid request body", details: error.issues },
 				{ status: 400 },
 			);
 		}
