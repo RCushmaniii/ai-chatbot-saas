@@ -13,6 +13,7 @@ import {
 	updatePlaybookStepsBulk,
 } from "@/lib/db/queries-playbooks";
 import { ChatSDKError } from "@/lib/errors";
+import { MAX_LIST_ITEMS } from "@/lib/validation";
 
 const stepConfigSchema = z.object({
 	message: z.string().optional(),
@@ -27,6 +28,7 @@ const stepConfigSchema = z.object({
 				nextStepId: z.string().optional(),
 			}),
 		)
+		.max(MAX_LIST_ITEMS)
 		.optional(),
 	conditions: z
 		.array(
@@ -37,12 +39,13 @@ const stepConfigSchema = z.object({
 				nextStepId: z.string(),
 			}),
 		)
+		.max(MAX_LIST_ITEMS)
 		.optional(),
 	defaultNextStepId: z.string().optional(),
 	actionType: z
 		.enum(["capture_contact", "add_tag", "set_score", "webhook"])
 		.optional(),
-	actionConfig: z.record(z.unknown()).optional(),
+	actionConfig: z.record(z.string(), z.unknown()).optional(),
 	department: z.string().optional(),
 	priority: z.number().optional(),
 	aiSummaryEnabled: z.boolean().optional(),
@@ -88,15 +91,17 @@ const updateStepSchema = z.object({
 });
 
 const bulkUpdateSchema = z.object({
-	steps: z.array(
-		z.object({
-			id: z.string(),
-			position: z.number().optional(),
-			positionX: z.number().optional(),
-			positionY: z.number().optional(),
-			nextStepId: z.string().nullable().optional(),
-		}),
-	),
+	steps: z
+		.array(
+			z.object({
+				id: z.string(),
+				position: z.number().optional(),
+				positionX: z.number().optional(),
+				positionY: z.number().optional(),
+				nextStepId: z.string().nullable().optional(),
+			}),
+		)
+		.max(MAX_LIST_ITEMS),
 });
 
 export async function GET(
@@ -189,7 +194,7 @@ export async function POST(
 		}
 		if (error instanceof z.ZodError) {
 			return NextResponse.json(
-				{ error: "Invalid request body", details: error.errors },
+				{ error: "Invalid request body", details: error.issues },
 				{ status: 400 },
 			);
 		}
@@ -241,7 +246,7 @@ export async function PUT(
 		}
 		if (error instanceof z.ZodError) {
 			return NextResponse.json(
-				{ error: "Invalid request body", details: error.errors },
+				{ error: "Invalid request body", details: error.issues },
 				{ status: 400 },
 			);
 		}

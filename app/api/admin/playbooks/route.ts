@@ -9,6 +9,7 @@ import {
 	getPlaybooksByBusinessId,
 } from "@/lib/db/queries-playbooks";
 import { ChatSDKError } from "@/lib/errors";
+import { stringList } from "@/lib/validation";
 
 const createPlaybookSchema = z.object({
 	name: z.string().min(1).max(255),
@@ -16,12 +17,12 @@ const createPlaybookSchema = z.object({
 	triggerType: z.enum(["keyword", "intent", "url", "manual", "first_message"]),
 	triggerConfig: z
 		.object({
-			keywords: z.array(z.string()).optional(),
-			intents: z.array(z.string()).optional(),
-			urlPatterns: z.array(z.string()).optional(),
+			keywords: stringList().optional(),
+			intents: stringList().optional(),
+			urlPatterns: stringList().optional(),
 		})
 		.optional(),
-	botId: z.string().uuid().optional(),
+	botId: z.guid().optional(),
 	priority: z.number().optional(),
 });
 
@@ -99,7 +100,7 @@ export async function POST(request: Request) {
 		}
 		if (error instanceof z.ZodError) {
 			return NextResponse.json(
-				{ error: "Invalid request body", details: error.errors },
+				{ error: "Invalid request body", details: error.issues },
 				{ status: 400 },
 			);
 		}

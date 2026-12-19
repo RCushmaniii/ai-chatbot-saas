@@ -7,6 +7,7 @@ import {
 	getContactsByBusinessId,
 } from "@/lib/db/queries-contacts";
 import { ChatSDKError } from "@/lib/errors";
+import { stringList, stringMap } from "@/lib/validation";
 
 const createContactSchema = z.object({
 	email: z.string().email().optional().nullable(),
@@ -14,8 +15,8 @@ const createContactSchema = z.object({
 	name: z.string().optional().nullable(),
 	status: z.enum(["new", "engaged", "qualified", "converted"]).optional(),
 	leadScore: z.number().optional(),
-	tags: z.array(z.string()).optional(),
-	customFields: z.record(z.string()).optional(),
+	tags: stringList().optional(),
+	customFields: stringMap().optional(),
 });
 
 export async function GET(request: Request) {
@@ -90,7 +91,7 @@ export async function POST(request: Request) {
 		}
 		if (error instanceof z.ZodError) {
 			return NextResponse.json(
-				{ error: "Invalid request body", details: error.errors },
+				{ error: "Invalid request body", details: error.issues },
 				{ status: 400 },
 			);
 		}
