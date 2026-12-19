@@ -86,6 +86,9 @@ jobs:
         run: |
           TOKEN=$(curl -s -X POST https://api.clerk.com/v1/testing_tokens \
             -H "Authorization: Bearer $CLERK_SECRET_KEY" | jq -r '.token')
+          # This repo's logs are public, and every later step prints its
+          # environment, so mask the value before exporting it.
+          echo "::add-mask::$TOKEN"
           echo "CLERK_TESTING_TOKEN=$TOKEN" >> $GITHUB_ENV
           echo "Generated Clerk testing token"
 
@@ -112,10 +115,17 @@ jobs:
       # Clerk users). Until those tests are stabilized, run them for
       # diagnostic value but DON'T fail the workflow on their result — no
       # email noise on every PR.
+      #
+      # It needs its own time limit: continue-on-error does not cover the JOB
+      # limit. When this step ran past 30 minutes (PR 146, 2026-12-18) the whole
+      # run was marked cancelled, although the required tests had passed. No
+      # retries either: about 17 tests fail every time, and three attempts each
+      # took 22 of the 30 minutes.
       - name: Run auth-dependent Playwright tests (best-effort, won't block)
         if: env.HAS_REAL_CLERK == 'true'
         continue-on-error: true
-        run: pnpm exec playwright test --project=setup --project=e2e --project=routes
+        timeout-minutes: 18
+        run: pnpm exec playwright test --project=setup --project=e2e --project=routes --retries=0
 
       - uses: actions/upload-artifact@v7
         if: always() && !cancelled()
